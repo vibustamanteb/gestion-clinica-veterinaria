@@ -14,11 +14,22 @@ import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Implementación JDBC de {@link VeterinarioDAO} para operar sobre la tabla
+ * {@code veterinario} y reconstruir instancias según el tipo de contrato.
+ */
 public class VeterinarioDAOImpl implements VeterinarioDAO {
 
     private static final int PLANTA = 1;
     private static final int HONORARIOS = 2;
 
+    /**
+     * Consulta todos los veterinarios ordenados por id y crea la subclase
+     * correspondiente según {@code id_tipo}.
+     *
+     * @return lista de veterinarios registrados
+     * @throws PersistenciaException si ocurre un error al consultar la base de datos
+     */
     @Override
     public List<Veterinario> obtenerTodos() throws PersistenciaException {
         String sql = "SELECT id, id_tipo, rut, nombre, tarifa_base, bono_urgencia, horas_operativo FROM veterinario ORDER BY id";
@@ -53,6 +64,13 @@ public class VeterinarioDAOImpl implements VeterinarioDAO {
         }
     }
 
+    /**
+     * Inserta un veterinario usando consulta parametrizada y asigna el id
+     * generado por la base de datos al objeto recibido.
+     *
+     * @param v veterinario de planta u honorarios a registrar
+     * @throws PersistenciaException si el tipo no es válido o falla la inserción
+     */
     @Override
     public void insertar(Veterinario v) throws PersistenciaException {
         String sql = "INSERT INTO veterinario (id_tipo, rut, nombre, tarifa_base, bono_urgencia, horas_operativo) VALUES (?, ?, ?, ?, ?, ?)";
@@ -96,6 +114,12 @@ public class VeterinarioDAOImpl implements VeterinarioDAO {
         }
     }
 
+    /**
+     * Actualiza los campos de un veterinario existente según su id.
+     *
+     * @param v veterinario con los datos actualizados y su id vigente
+     * @throws PersistenciaException si el tipo no es válido, no existe el id o falla la consulta
+     */
     @Override
     public void actualizar(Veterinario v) throws PersistenciaException {
         String sql = "UPDATE veterinario SET id_tipo = ?, rut = ?, nombre = ?, tarifa_base = ?, bono_urgencia = ?, horas_operativo = ? WHERE id = ?";
@@ -134,6 +158,12 @@ public class VeterinarioDAOImpl implements VeterinarioDAO {
         }
     }
 
+    /**
+     * Elimina un veterinario de la base de datos según su identificador.
+     *
+     * @param id identificador del registro a eliminar
+     * @throws PersistenciaException si no se encuentra el registro o falla la eliminación
+     */
     @Override
     public void eliminar(int id) throws PersistenciaException {
         String sql = "DELETE FROM veterinario WHERE id = ?";

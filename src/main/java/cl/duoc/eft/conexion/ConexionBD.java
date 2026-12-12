@@ -4,6 +4,9 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
+/**
+ * Administra la conexión hacia la base de datos MySQL clinica_vet_eft.
+ */
 public class ConexionBD {
 
     private static final String URL = "jdbc:mysql://localhost:3306/clinica_vet_eft";
@@ -13,10 +16,21 @@ public class ConexionBD {
     private ConexionBD() {
     }
 
+    /**
+     * Abre y devuelve una conexión activa a la base de datos.
+     *
+     * @return conexión JDBC abierta
+     * @throws SQLException si falla la conexión con MySQL
+     */
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(URL, USUARIO, CLAVE);
     }
 
+    /**
+     * Cierra la conexión si no es nula y sigue abierta.
+     *
+     * @param c conexión a cerrar
+     */
     public static void closeConnection(Connection c) {
         if (c != null) {
             try {
@@ -24,7 +38,7 @@ public class ConexionBD {
                     c.close();
                 }
             } catch (SQLException ex) {
-                // sin accion
+                System.err.println("Error al cerrar conexión: " + ex.getMessage());
             }
         }
     }
