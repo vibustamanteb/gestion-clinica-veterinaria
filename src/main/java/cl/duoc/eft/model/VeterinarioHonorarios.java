@@ -1,46 +1,64 @@
 package cl.duoc.eft.model;
 
 /**
- * Veterinario a honorarios que cobra según horas trabajadas y tarifa.
+ * Veterinario a honorarios que cobra según las horas trabajadas en operativo.
  */
 public class VeterinarioHonorarios extends Veterinario {
 
-    private int horasTrabajadas;
-    private double valorHora;
+    public static final String TIPO = "Honorarios";
+    private int horasOperativo;
 
-    public VeterinarioHonorarios() {
-        super();
+    /**
+     * Crea un veterinario a honorarios validando las horas de operativo.
+     *
+     * @param rut RUT del veterinario
+     * @param nombre nombre completo del veterinario
+     * @param tarifaBase valor por hora base
+     * @param horasOperativo cantidad de horas trabajadas
+     */
+    public VeterinarioHonorarios(String rut, String nombre, double tarifaBase, int horasOperativo) {
+        super(rut, nombre, tarifaBase);
+        setHorasOperativo(horasOperativo);
     }
 
-    public VeterinarioHonorarios(int id, String rut, String nombre, int horasTrabajadas, double valorHora) {
-        super(id, rut, nombre, "Honorarios");
-        this.horasTrabajadas = horasTrabajadas;
-        this.valorHora = valorHora;
+    public int getHorasOperativo() {
+        return horasOperativo;
     }
 
     /**
-     * Calcula el monto multiplicando las horas por el valor hora.
+     * Asigna las horas de operativo exigiendo que sean mayores que cero.
      *
-     * @return total a pagar por honorarios
+     * @param horasOperativo cantidad de horas trabajadas
+     */
+    public void setHorasOperativo(int horasOperativo) {
+        if (horasOperativo <= 0) {
+            throw new IllegalArgumentException("Las horas deben ser mayor que 0.");
+        }
+        this.horasOperativo = horasOperativo;
+    }
+
+    @Override
+    public String getTipoContrato() {
+        return TIPO;
+    }
+
+    /**
+     * Calcula el costo multiplicando la tarifa base por las horas de operativo.
+     *
+     * @return monto total calculado
      */
     @Override
     public double calcularCosto() {
-        return horasTrabajadas * valorHora;
+        return getTarifaBase() * horasOperativo;
     }
 
-    public int getHorasTrabajadas() {
-        return horasTrabajadas;
-    }
-
-    public void setHorasTrabajadas(int horasTrabajadas) {
-        this.horasTrabajadas = horasTrabajadas;
-    }
-
-    public double getValorHora() {
-        return valorHora;
-    }
-
-    public void setValorHora(double valorHora) {
-        this.valorHora = valorHora;
+    /**
+     * Agrega las horas de operativo al resumen base del veterinario.
+     *
+     * @return texto con datos generales y horas trabajadas
+     */
+    @Override
+    public String resumen() {
+        return super.resumen() + " - " + horasOperativo + " hrs";
     }
 }
