@@ -1,39 +1,49 @@
 package cl.duoc.eft.model;
 
+/**
+ * Veterinario contratado en planta con sueldo base y bono opcional.
+ */
 public class VeterinarioPlanta extends Veterinario {
 
-    public static final String TIPO = "Planta";
-    private boolean bonoUrgencia;
+    private double sueldoBase;
+    private boolean tieneBono;
 
-    public VeterinarioPlanta(String rut, String nombre, double tarifaBase, boolean bonoUrgencia) {
-        super(rut, nombre, tarifaBase);
-        this.bonoUrgencia = bonoUrgencia;
+    public VeterinarioPlanta() {
+        super();
     }
 
-    public boolean isBonoUrgencia() {
-        return bonoUrgencia;
+    public VeterinarioPlanta(int id, String rut, String nombre, double sueldoBase, boolean tieneBono) {
+        super(id, rut, nombre, "Planta");
+        this.sueldoBase = sueldoBase;
+        this.tieneBono = tieneBono;
     }
 
-    public void setBonoUrgencia(boolean bonoUrgencia) {
-        this.bonoUrgencia = bonoUrgencia;
-    }
-
-    @Override
-    public String getTipoContrato() {
-        return TIPO;
-    }
-
+    /**
+     * Calcula el total sumando el bono cuando corresponde.
+     *
+     * @return total a pagar para veterinario de planta
+     */
     @Override
     public double calcularCosto() {
-        if (bonoUrgencia) {
-            return getTarifaBase() * 1.15;
+        if (tieneBono) {
+            return sueldoBase * 1.15;
         }
-        return getTarifaBase();
+        return sueldoBase;
     }
 
-    @Override
-    public String resumen() {
-        String estadoBono = bonoUrgencia ? "bono urgencia si" : "bono urgencia no";
-        return super.resumen() + " - " + estadoBono;
+    public double getSueldoBase() {
+        return sueldoBase;
+    }
+
+    public void setSueldoBase(double sueldoBase) {
+        this.sueldoBase = sueldoBase;
+    }
+
+    public boolean isTieneBono() {
+        return tieneBono;
+    }
+
+    public void setTieneBono(boolean tieneBono) {
+        this.tieneBono = tieneBono;
     }
 }

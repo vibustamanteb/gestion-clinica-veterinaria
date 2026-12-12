@@ -1,26 +1,37 @@
 package cl.duoc.eft.model;
 
-public abstract class Veterinario implements Calculable {
+/**
+ * Clase base que representa a un veterinario de la clínica.
+ */
+public abstract class Veterinario {
 
     private int id;
     private String rut;
     private String nombre;
-    private double tarifaBase;
+    private String tipoContrato;
 
-    protected Veterinario(String rut, String nombre, double tarifaBase) {
-        setRut(rut);
-        setNombre(nombre);
-        setTarifaBase(tarifaBase);
+    public Veterinario() {
     }
+
+    public Veterinario(int id, String rut, String nombre, String tipoContrato) {
+        this.id = id;
+        this.rut = rut;
+        this.nombre = nombre;
+        this.tipoContrato = tipoContrato;
+    }
+
+    /**
+     * Calcula el costo o remuneración total según el tipo de contrato.
+     *
+     * @return monto calculado del veterinario
+     */
+    public abstract double calcularCosto();
 
     public int getId() {
         return id;
     }
 
     public void setId(int id) {
-        if (id < 0) {
-            throw new IllegalArgumentException("El id no puede ser negativo.");
-        }
         this.id = id;
     }
 
@@ -29,10 +40,7 @@ public abstract class Veterinario implements Calculable {
     }
 
     public void setRut(String rut) {
-        if (rut == null || rut.isBlank()) {
-            throw new IllegalArgumentException("Falta ingresar el RUT.");
-        }
-        this.rut = rut.trim();
+        this.rut = rut;
     }
 
     public String getNombre() {
@@ -40,27 +48,14 @@ public abstract class Veterinario implements Calculable {
     }
 
     public void setNombre(String nombre) {
-        if (nombre == null || nombre.isBlank()) {
-            throw new IllegalArgumentException("Falta ingresar el nombre.");
-        }
-        this.nombre = nombre.trim();
+        this.nombre = nombre;
     }
 
-    public double getTarifaBase() {
-        return tarifaBase;
+    public String getTipoContrato() {
+        return tipoContrato;
     }
 
-    public void setTarifaBase(double tarifaBase) {
-        if (tarifaBase < 0) {
-            throw new IllegalArgumentException("La tarifa base no puede ser negativa.");
-        }
-        this.tarifaBase = tarifaBase;
-    }
-
-    public abstract String getTipoContrato();
-
-    @Override
-    public String resumen() {
-        return nombre + " (" + rut + ") - " + getTipoContrato();
+    public void setTipoContrato(String tipoContrato) {
+        this.tipoContrato = tipoContrato;
     }
 }

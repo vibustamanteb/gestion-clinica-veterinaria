@@ -1,38 +1,46 @@
 package cl.duoc.eft.model;
 
+/**
+ * Veterinario a honorarios que cobra según horas trabajadas y tarifa.
+ */
 public class VeterinarioHonorarios extends Veterinario {
 
-    public static final String TIPO = "Honorarios";
-    private int horasOperativo;
+    private int horasTrabajadas;
+    private double valorHora;
 
-    public VeterinarioHonorarios(String rut, String nombre, double tarifaBase, int horasOperativo) {
-        super(rut, nombre, tarifaBase);
-        setHorasOperativo(horasOperativo);
+    public VeterinarioHonorarios() {
+        super();
     }
 
-    public int getHorasOperativo() {
-        return horasOperativo;
+    public VeterinarioHonorarios(int id, String rut, String nombre, int horasTrabajadas, double valorHora) {
+        super(id, rut, nombre, "Honorarios");
+        this.horasTrabajadas = horasTrabajadas;
+        this.valorHora = valorHora;
     }
 
-    public void setHorasOperativo(int horasOperativo) {
-        if (horasOperativo <= 0) {
-            throw new IllegalArgumentException("Las horas deben ser mayor que 0.");
-        }
-        this.horasOperativo = horasOperativo;
-    }
-
-    @Override
-    public String getTipoContrato() {
-        return TIPO;
-    }
-
+    /**
+     * Calcula el monto multiplicando las horas por el valor hora.
+     *
+     * @return total a pagar por honorarios
+     */
     @Override
     public double calcularCosto() {
-        return getTarifaBase() * horasOperativo;
+        return horasTrabajadas * valorHora;
     }
 
-    @Override
-    public String resumen() {
-        return super.resumen() + " - " + horasOperativo + " hrs";
+    public int getHorasTrabajadas() {
+        return horasTrabajadas;
+    }
+
+    public void setHorasTrabajadas(int horasTrabajadas) {
+        this.horasTrabajadas = horasTrabajadas;
+    }
+
+    public double getValorHora() {
+        return valorHora;
+    }
+
+    public void setValorHora(double valorHora) {
+        this.valorHora = valorHora;
     }
 }
