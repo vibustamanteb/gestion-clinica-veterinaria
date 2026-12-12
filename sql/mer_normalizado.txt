@@ -1,0 +1,16 @@
+ENTIDADES Y RELACIONES (3FN)
+
+tipo_veterinario
+- id_tipo (PK, INT)
+- nombre_tipo (UK, NOT NULL, VARCHAR(30))
+
+veterinario
+- id (PK, AUTO_INCREMENT, INT)
+- id_tipo (FK -> tipo_veterinario.id_tipo, NOT NULL, INT)
+- rut (UK, NOT NULL, VARCHAR(12))
+- nombre (NOT NULL, VARCHAR(100))
+- tarifa_base (NOT NULL, CHECK >= 0, DECIMAL(10,2))
+- bono_urgencia (NULL, BOOLEAN) -> aplica a Planta
+- horas_operativo (NULL, INT) -> aplica a Honorarios
+
+Relacion: tipo_veterinario (1) --- (N) veterinario
