@@ -27,6 +27,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+// Controlador principal de la vista de veterinarios
 public class MainController {
 
     private final VeterinarioRepository repo = new VeterinarioRepository(new VeterinarioDAOImpl());
@@ -54,6 +55,7 @@ public class MainController {
 
     private int idEdit = 0;
 
+    // Configura las columnas de la tabla, el combo de tipos y el filtro en tiempo real
     @FXML
     private void initialize() {
         cbTipo.setItems(FXCollections.observableArrayList(VeterinarioPlanta.TIPO, VeterinarioHonorarios.TIPO));
@@ -79,6 +81,7 @@ public class MainController {
         cargar();
     }
 
+    // Guarda un registro nuevo o actualiza el seleccionado
     @FXML
     private void onGuardar() {
         try {
@@ -87,24 +90,25 @@ public class MainController {
             repo.guardar(v);
             limpiarForm();
             cargar();
-            setMsg("Guardado ok.", false);
+            setMsg("Registro guardado ok.", false);
         } catch (IllegalArgumentException | PersistenciaException e) {
             setMsg(e.getMessage(), true);
         }
     }
 
+    // Elimina el veterinario seleccionado en la tabla
     @FXML
     private void onEliminar() {
         Veterinario sel = tabla.getSelectionModel().getSelectedItem();
         if (sel == null) {
-            setMsg("Selecciona un registro.", true);
+            setMsg("Selecciona un registro de la tabla.", true);
             return;
         }
         try {
             repo.borrar(sel.getId());
             limpiarForm();
             cargar();
-            setMsg("Eliminado.", false);
+            setMsg("Registro eliminado.", false);
         } catch (PersistenciaException e) {
             setMsg(e.getMessage(), true);
         }
@@ -113,14 +117,15 @@ public class MainController {
     @FXML
     private void onLimpiar() {
         limpiarForm();
-        setMsg("Limpio.", false);
+        setMsg("Formulario limpio.", false);
     }
 
+    // Abre la ventana secundaria con el resumen del registro seleccionado
     @FXML
     private void onDetalle() {
         Veterinario sel = tabla.getSelectionModel().getSelectedItem();
         if (sel == null) {
-            setMsg("Selecciona un registro.", true);
+            setMsg("Selecciona un registro para ver detalle.", true);
             return;
         }
         try {
@@ -158,29 +163,51 @@ public class MainController {
         lblTotal.setText(String.format(CL, "Total: $%,.0f", suma));
     }
 
+    // Valida los datos ingresados y crea el objeto segun el tipo de contrato
     private Veterinario leerForm() {
         String tipo = cbTipo.getValue();
         if (tipo == null || tipo.isBlank()) {
-            throw new IllegalArgumentException("Selecciona tipo.");
+            throw new IllegalArgumentException("Selecciona tipo de contrato.");
         }
+
+        String rut = txtRut.getText() == null ? "" : txtRut.getText().trim();
+        if (rut.isBlank()) {
+            throw new IllegalArgumentException("Falta ingresar el RUT.");
+        }
+
+        String nombre = txtNombre.getText() == null ? "" : txtNombre.getText().trim();
+        if (nombre.isBlank()) {
+            throw new IllegalArgumentException("Falta ingresar el nombre.");
+        }
+
+        String tarifaTxt = txtTarifa.getText() == null ? "" : txtTarifa.getText().trim();
+        if (tarifaTxt.isBlank()) {
+            throw new IllegalArgumentException("Falta ingresar la tarifa.");
+        }
+
         double tarifa;
         try {
-            tarifa = Double.parseDouble(txtTarifa.getText().trim());
+            tarifa = Double.parseDouble(tarifaTxt);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("Tarifa invalida.");
         }
 
         if (VeterinarioPlanta.TIPO.equals(tipo)) {
-            return new VeterinarioPlanta(txtRut.getText(), txtNombre.getText(), tarifa, chkBono.isSelected());
+            return new VeterinarioPlanta(rut, nombre, tarifa, chkBono.isSelected());
+        }
+
+        String horasTxt = txtHoras.getText() == null ? "" : txtHoras.getText().trim();
+        if (horasTxt.isBlank()) {
+            throw new IllegalArgumentException("Faltan las horas de operativo.");
         }
 
         int hrs;
         try {
-            hrs = Integer.parseInt(txtHoras.getText().trim());
+            hrs = Integer.parseInt(horasTxt);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("Horas invalidas.");
         }
-        return new VeterinarioHonorarios(txtRut.getText(), txtNombre.getText(), tarifa, hrs);
+        return new VeterinarioHonorarios(rut, nombre, tarifa, hrs);
     }
 
     private void llenarForm(Veterinario v) {
@@ -198,6 +225,7 @@ public class MainController {
         }
     }
 
+    // Habilita o deshabilita bono u horas segun el tipo elegido
     private void toggleCampos(String tipo) {
         boolean esP = VeterinarioPlanta.TIPO.equals(tipo);
         boolean esH = VeterinarioHonorarios.TIPO.equals(tipo);
@@ -226,3 +254,4 @@ public class MainController {
         }
     }
 }
+
